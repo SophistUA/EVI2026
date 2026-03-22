@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЄВІ-2026 — Інтерактивний гайд для вступника</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --blue: #1a3a6b;
+  --blue-mid: #2b5ea7;
+  --blue-light: #3d7bd8;
+  --accent: #f0c246;
+  --accent-warm: #e8a830;
+  --red: #c0392b;
+  --green: #27ae60;
+  --orange: #e67e22;
+  --bg: #f4f1eb;
+  --bg-card: #ffffff;
+  --text: #1a1a2e;
+  --text-light: #5a6178;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(10,22,40,0.08);
+  --shadow-lg: 0 12px 48px rgba(10,22,40,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 50%, var(--blue-mid) 100%);
+  color: white;
+  padding: 60px 24px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(240,194,70,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 20%, rgba(61,123,216,0.15) 0%, transparent 50%);
+  animation: drift 20s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-3%, 2%); }
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+  line-height: 1.15;
+}
+
+.hero h1 span { color: var(--accent); }
+
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.badge-ua {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Status Banner */
+.status-banner {
+  margin: -28px auto 32px;
+  max-width: 780px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.status-card {
+  border-radius: var(--radius);
+  padding: 22px 28px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  animation: slideUp 0.5s ease-out;
+}
+
+.status-card.ok { background: #eafaf1; border-left: 5px solid var(--green); }
+.status-card.warn { background: #fef9e7; border-left: 5px solid var(--orange); }
+.status-card.danger { background: #fdedec; border-left: 5px solid var(--red); }
+
+.status-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+.status-body h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.status-body p { font-size: 0.95rem; color: var(--text-light); }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Selector */
+.selector-section {
+  text-align: center;
+  padding: 36px 0 20px;
+}
+
+.selector-section h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.selector-section p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.selector-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.selector-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 18px 36px;
+  border-radius: var(--radius);
+  border: 2.5px solid var(--blue);
+  background: var(--bg-card);
+  color: var(--blue);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow);
+  min-width: 200px;
+}
+
+.selector-btn:hover {
+  background: var(--blue);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.selector-btn.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  box-shadow: 0 4px 20px rgba(26,58,107,0.3);
+}
+
+.selector-btn .emoji { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+
+/* Roadmap */
+.roadmap { padding: 10px 0 60px; display: none; }
+.roadmap.visible { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.roadmap-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  text-align: center;
+  margin-bottom: 32px;
+  color: var(--navy);
+}
+
+.roadmap-title span { color: var(--blue-light); }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 48px; }
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--blue-light), var(--accent));
+  border-radius: 4px;
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.tl-dot {
+  position: absolute;
+  left: -38px;
+  top: 22px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--blue-mid);
+  border: 4px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--blue-mid);
+  z-index: 1;
+}
+
+.tl-dot.done { background: var(--green); box-shadow: 0 0 0 2px var(--green); }
+.tl-dot.active { background: var(--accent); box-shadow: 0 0 0 2px var(--accent-warm); animation: pulse 2s infinite; }
+.tl-dot.upcoming { background: var(--blue-light); box-shadow: 0 0 0 2px var(--blue-light); }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--accent-warm); }
+  50% { box-shadow: 0 0 0 6px rgba(240,194,70,0.25); }
+}
+
+.tl-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.tl-card:hover { transform: translateX(4px); }
+
+.tl-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tl-date {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--blue-mid);
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.tl-card p { font-size: 0.93rem; color: var(--text-light); }
+
+.tl-tag {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-top: 10px;
+}
+
+.tl-tag.done-tag { background: #d5f5e3; color: #1e8449; }
+.tl-tag.now-tag { background: #fef3cd; color: #856404; }
+.tl-tag.soon-tag { background: #d6eaf8; color: #1a5276; }
+.tl-tag.later-tag { background: #eaecee; color: #5d6d7e; }
+
+/* Info box */
+.info-box {
+  background: linear-gradient(135deg, #eef4fb 0%, #f7f3e8 100%);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin: 28px 0;
+  border: 1px solid rgba(26,58,107,0.08);
+}
+
+.info-box h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--navy);
+}
+
+.info-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-box ul li {
+  padding: 5px 0;
+  padding-left: 22px;
+  position: relative;
+  font-size: 0.93rem;
+  color: var(--text-light);
+}
+
+.info-box ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--blue-mid);
+  font-weight: 700;
+}
+
+/* Tips accordion */
+.tips-section {
+  margin: 36px 0 20px;
+}
+
+.tips-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--navy);
+}
+
+.tip-item {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.tip-header {
+  padding: 16px 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.tip-header:hover { background: #f8f7f4; }
+
+.tip-chevron {
+  transition: transform 0.3s ease;
+  font-size: 1.1rem;
+  color: var(--blue-mid);
+}
+
+.tip-item.open .tip-chevron { transform: rotate(180deg); }
+
+.tip-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.tip-body-inner {
+  padding: 0 22px 18px;
+  font-size: 0.93rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+.tip-item.open .tip-body { max-height: 400px; }
+
+/* Exam structure summary */
+.exam-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 550px) { .exam-grid { grid-template-columns: 1fr; } }
+
+.exam-block {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.exam-block h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.exam-stat {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--navy);
+}
+
+.exam-stat small {
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  display: block;
+  margin-top: 2px;
+}
+
+.footer {
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.footer a { color: var(--blue-mid); text-decoration: none; }
+
+/* Alert box */
+.alert-box {
+  background: #fdedec;
+  border: 1px solid #e6b0aa;
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin: 16px 0;
+  font-size: 0.93rem;
+  color: #922b21;
+}
+
+.alert-box strong { color: var(--red); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="badge-ua">🇺🇦 Україна · 2026</div>
+    <h1>Дорожня карта <span>ЄВІ-2026</span></h1>
+    <p>Інтерактивний покроковий гайд для вступу до магістратури та аспірантури. Усе, що потрібно знати — з урахуванням актуальних дат.</p>
+  </div>
+</div>
+
+<div class="status-banner">
+  <div id="statusCard" class="status-card ok">
+    <div class="status-icon" id="statusIcon">⏳</div>
+    <div class="status-body">
+      <h3 id="statusTitle">Аналіз поточного статусу...</h3>
+      <p id="statusText">Визначаємо вашу позицію відносно ключових дат ЄВІ-2026</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="selector-section">
+    <h2>Оберіть рівень вищої освіти</h2>
+    <p>Дати та етапи відрізняються для магістратури та аспірантури</p>
+    <div class="selector-buttons">
+      <button class="selector-btn" onclick="selectLevel('master')" id="btn-master">
+        <span class="emoji">🎓</span>
+        Магістратура
+      </button>
+      <button class="selector-btn" onclick="selectLevel('phd')" id="btn-phd">
+        <span class="emoji">🔬</span>
+        Аспірантура
+      </button>
+    </div>
+  </div>
+
+  <!-- Master roadmap -->
+  <div id="roadmap-master" class="roadmap">
+    <div class="roadmap-title">Дорожня карта: <span>Магістратура</span></div>
+
+    <div class="info-box">
+      <h3>📋 Структура іспиту</h3>
+      <div class="exam-grid">
+        <div class="exam-block">
+          <h4>ТЗНК</h4>
+          <div class="exam-stat">27 <small>завдань · макс. 33 бали</small></div>
+        </div>
+        <div class="exam-block">
+          <h4>Іноземна мова</h4>
+          <div class="exam-stat">30 <small>завдань · макс. 30 балів</small></div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:0.9rem;color:var(--text-light);margin-top:8px;">Загальний час — <strong>120 хвилин</strong>. Результат — шкала <strong>100–200 балів</strong>.</p>
+    </div>
+
+    <div class="timeline" id="timeline-master"></div>
+
+    <div class="info-box">
+      <h3>🌍 Де складати іспит?</h3>
+      <ul>
+        <li>В Україні — у визначених пунктах тестування при ЗВО</li>
+        <li>За кордоном — у 2025 р. діяли пункти в Латвії, Болгарії, Польщі, Великій Британії, Німеччині, Франції та Чехії</li>
+        <li>Під час повітряної тривоги тестування призупиняється без втрати часу</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PhD roadmap -->
+  <div id="roadmap-phd" class="roadmap">
+    <div class="roadmap-title">Дорожня карта: <span>Аспірантура</span></div>
+
+    <div class="info-box">
+      <h3>📋 Структура іспиту</h3>
+      <div class="exam-grid">
+        <div class="exam-block">
+          <h4>ТЗНК</h4>
+          <div class="exam-stat">27 <small>завдань · макс. 33 бали</small></div>
+        </div>
+        <div class="exam-block">
+          <h4>Іноземна мова</h4>
+          <div class="exam-stat">30 <small>завдань · макс. 30 балів</small></div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:0.9rem;color:var(--text-light);margin-top:8px;">Загальний час — <strong>120 хвилин</strong>. Результат — шкала <strong>100–200 балів</strong>.</p>
+    </div>
+
+    <div class="timeline" id="timeline-phd"></div>
+
+    <div class="info-box">
+      <h3>🌍 Де складати іспит?</h3>
+      <ul>
+        <li>В Україні — у визначених пунктах тестування при ЗВО</li>
+        <li>За кордоном — перевіряйте наявність пунктів у вашій країні перебування</li>
+        <li>Під час повітряної тривоги тестування призупиняється без втрати часу</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tips (always visible after selection) -->
+  <div id="tips-area" class="tips-section" style="display:none;">
+    <div class="tips-title">💡 Поради для підготовки</div>
+
+    <div class="tip-item">
+      <div class="tip-header" onclick="toggleTip(this)">
+        <span>📅 Не відкладайте підготовку на останній момент</span>
+        <span class="tip-chevron">▼</span>
+      </div>
+      <div class="tip-body">
+        <div class="tip-body-inner">Рівномірний розподіл навантаження — запорука успіху. Починайте раніше, щоб мати запас часу для повторення та опрацювання слабких місць. Рекомендований рівень іноземної мови — B1, а для високого бала — B2 (це 350–650 годин вивчення з нуля).</div>
+      </div>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-header" onclick="toggleTip(this)">
+        <span>📝 Практикуйтеся на тестах минулих років</span>
+        <span class="tip-chevron">▼</span>
+      </div>
+      <div class="tip-body">
+        <div class="tip-body-inner">Тренування на реальних тестах допоможе зрозуміти формат, адаптуватися до типів завдань і навчитися розподіляти час. Зверніть увагу на логічні зв'язки в ТЗНК та граматичну узгодженість у блоці іноземної мови.</div>
+      </div>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-header" onclick="toggleTip(this)">
+        <span>⏱️ Тренуйтеся з таймером</span>
+        <span class="tip-chevron">▼</span>
+      </div>
+      <div class="tip-body">
+        <div class="tip-body-inner">Імітуйте реальні умови: 120 хвилин на обидва блоки. Не витрачайте забагато часу на складні завдання — спочатку відповідайте на легші, а потім повертайтеся до складних. Робіть перерви під час підготовки: 5–10 хвилин кожні 30–40 хвилин навчання.</div>
+      </div>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-header" onclick="toggleTip(this)">
+        <span>🔗 Іноземні мови на вибір</span>
+        <span class="tip-chevron">▼</span>
+      </div>
+      <div class="tip-body">
+        <div class="tip-body-inner">Ви можете обрати одну з чотирьох мов: англійську, німецьку, французьку або іспанську. Обирайте ту мову, якою володієте найкраще. Рівень B1 достатній для складання, але B2 значно підвищує шанси на високий бал.</div>
+      </div>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-header" onclick="toggleTip(this)">
+        <span>🏫 Реєстрація через приймальну комісію</span>
+        <span class="tip-chevron">▼</span>
+      </div>
+      <div class="tip-body">
+        <div class="tip-body-inner">Реєстрацію проводять приймальні комісії ЗВО — звертатися можна до будь-якого закладу, не обов'язково того, куди плануєте вступати. Для дистанційної реєстрації необхідний кваліфікований електронний підпис (КЕП). Подати документи можна особисто або дистанційно.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Джерело: <a href="https://ispyt.com.ua/evi/info" target="_blank">ispyt.com.ua</a> · Останнє оновлення: 11.03.2026<br>
+  Гайд створено для ознайомлення. Перевіряйте актуальну інформацію на сайті УЦОЯО.
+</div>
+
+<script>
+const today = new Date();
+
+// Key dates
+const dates = {
+  master: {
+    regStart:     new Date(2026, 3, 23),  // 23 квітня
+    regEnd:       new Date(2026, 4, 14),  // 14 травня
+    regExtraStart:new Date(2026, 4, 26),  // 26 травня
+    regExtraEnd:  new Date(2026, 4, 28),  // 28 травня
+    invites:      new Date(2026, 5, 19),  // 19 червня
+    examStart:    new Date(2026, 5, 26),  // 26 червня
+    examEnd:      new Date(2026, 6, 14),  // 14 липня
+    results:      new Date(2026, 6, 23),  // 23 липня
+    invitesExtra: new Date(2026, 6, 28),  // 28 липня
+    examExtraStart: new Date(2026, 7, 3), // 3 серпня
+    examExtraEnd:   new Date(2026, 7, 21),// 21 серпня
+    resultsExtra:   new Date(2026, 7, 21) // 21 серпня
+  },
+  phd: {
+    regStart:     new Date(2026, 3, 23),
+    regEnd:       new Date(2026, 4, 14),
+    regExtraStart:new Date(2026, 4, 26),
+    regExtraEnd:  new Date(2026, 4, 28),
+    invites:      new Date(2026, 5, 19),
+    examStart:    new Date(2026, 6, 14),  // 14 липня
+    examEnd:      new Date(2026, 6, 29),  // 29 липня
+    results:      new Date(2026, 7, 7),   // 7 серпня
+    invitesExtra: new Date(2026, 7, 19),  // 19 серпня
+    examExtraStart: new Date(2026, 7, 24),// 24 серпня
+    examExtraEnd:   new Date(2026, 7, 28),// 28 серпня
+    resultsExtra:   new Date(2026, 8, 4)  // 4 вересня
+  }
+};
+
+function getStatus(date, start, end) {
+  if (date > end) return 'done';
+  if (date >= start) return 'active';
+  return 'upcoming';
+}
+
+function tagHTML(status) {
+  const map = {
+    done: '<span class="tl-tag done-tag">✓ Завершено</span>',
+    active: '<span class="tl-tag now-tag">⚡ Зараз</span>',
+    upcoming: '<span class="tl-tag soon-tag">Попереду</span>',
+    later: '<span class="tl-tag later-tag">Попереду</span>'
+  };
+  return map[status] || '';
+}
+
+function dotClass(status) {
+  return status === 'done' ? 'done' : status === 'active' ? 'active' : 'upcoming';
+}
+
+function buildTimeline(level) {
+  const d = dates[level];
+  const isMaster = level === 'master';
+
+  const steps = [
+    {
+      title: '📝 Реєстрація (основний період)',
+      date: '23 квітня — 14 травня 2026',
+      desc: 'Зверніться до приймальної комісії будь-якого ЗВО. Подайте документи особисто або дистанційно (потрібен КЕП). Вкажіть населений пункт для складання та обрану іноземну мову.',
+      status: getStatus(today, d.regStart, d.regEnd)
+    },
+    {
+      title: '📝 Реєстрація (додатковий період)',
+      date: '26–28 травня 2026',
+      desc: 'Для тих, хто не встиг зареєструватися в основний період. Також можна змінити реєстраційні дані (для учасників обох періодів).',
+      status: getStatus(today, d.regExtraStart, d.regExtraEnd)
+    },
+    {
+      title: '📬 Отримання запрошень-перепусток',
+      date: 'Основна сесія — до ' + (isMaster ? '19 червня' : '19 червня') + ' · Додаткова — до ' + (isMaster ? '28 липня' : '19 серпня'),
+      desc: 'Запрошення з\u0027являться на вашій інформаційній сторінці. Там буде вказано точну дату, час та місце тестування.',
+      status: getStatus(today, d.regExtraEnd, d.invites)
+    },
+    {
+      title: '✍️ Основна сесія ЄВІ',
+      date: isMaster ? '26 червня — 14 липня 2026' : '14–29 липня 2026',
+      desc: 'Два блоки: ТЗНК (27 завдань) + іноземна мова (30 завдань). Загальний час — 120 хвилин. Розподіл часу між блоками — на ваш розсуд.',
+      status: getStatus(today, d.examStart, d.examEnd)
+    },
+    {
+      title: '📊 Результати основної сесії',
+      date: 'До ' + (isMaster ? '23 липня' : '7 серпня') + ' 2026',
+      desc: 'Тестові бали переведуть у рейтингову оцінку за шкалою 100–200 балів. Результати будуть на вашій інформаційній сторінці.',
+      status: getStatus(today, d.examEnd, d.results)
+    },
+    {
+      title: '✍️ Додаткова сесія ЄВІ',
+      date: isMaster ? '3–21 серпня 2026' : '24–28 серпня 2026',
+      desc: 'Для тих, хто не зміг скласти іспит під час основної сесії через поважні причини.',
+      status: getStatus(today, d.examExtraStart, d.examExtraEnd)
+    },
+    {
+      title: '📊 Результати додаткової сесії',
+      date: 'До ' + (isMaster ? '21 серпня' : '4 вересня') + ' 2026',
+      desc: 'Тестові бали додаткової сесії також переведуть у шкалу 100–200 балів.',
+      status: getStatus(today, d.examExtraEnd, d.resultsExtra)
+    }
+  ];
+
+  const container = document.getElementById('timeline-' + level);
+  container.innerHTML = steps.map(s => `
+    <div class="tl-item">
+      <div class="tl-dot ${dotClass(s.status)}"></div>
+      <div class="tl-card">
+        <h3>${s.title}</h3>
+        <div class="tl-date">${s.date}</div>
+        <p>${s.desc}</p>
+        ${tagHTML(s.status)}
+      </div>
+    </div>
+  `).join('');
+}
+
+// Status analysis
+function analyzeStatus() {
+  const card = document.getElementById('statusCard');
+  const icon = document.getElementById('statusIcon');
+  const title = document.getElementById('statusTitle');
+  const text = document.getElementById('statusText');
+
+  const regStart = dates.master.regStart;
+  const regEnd = dates.master.regEnd;
+  const regExtraEnd = dates.master.regExtraEnd;
+  const examStart = dates.master.examStart;
+
+  if (today < regStart) {
+    card.className = 'status-card ok';
+    icon.textContent = '✅';
+    title.textContent = 'Реєстрація ще не розпочалася';
+    text.textContent = 'У вас є час підготуватися! Реєстрація на ЄВІ-2026 відкриється 23 квітня. Зараз зосередьтеся на підготовці до ТЗНК та іноземної мови. Заздалегідь отримайте КЕП для дистанційної реєстрації.';
+  } else if (today >= regStart && today <= regEnd) {
+    card.className = 'status-card warn';
+    icon.textContent = '⚡';
+    title.textContent = 'Зараз — основний період реєстрації!';
+    text.textContent = 'Терміново зверніться до приймальної комісії будь-якого ЗВО для реєстрації на ЄВІ. Не відкладайте — основний період завершується ' + regEnd.toLocaleDateString('uk-UA') + '.';
+  } else if (today > regEnd && today < dates.master.regExtraStart) {
+    card.className = 'status-card warn';
+    icon.textContent = '⚠️';
+    title.textContent = 'Основну реєстрацію завершено';
+    text.textContent = 'Якщо ви ще не зареєстровані — не панікуйте. Додатковий період реєстрації: 26–28 травня. Якщо пропустили і його — терміново зверніться до приймальної комісії будь-якого ЗВО за консультацією.';
+  } else if (today >= dates.master.regExtraStart && today <= regExtraEnd) {
+    card.className = 'status-card danger';
+    icon.textContent = '🚨';
+    title.textContent = 'Останній шанс зареєструватися!';
+    text.textContent = 'Зараз йде додатковий період реєстрації (26–28 травня). Це ваша остання можливість зареєструватися на ЄВІ-2026. Негайно зверніться до приймальної комісії!';
+  } else if (today > regExtraEnd && today < examStart) {
+    card.className = 'status-card danger';
+    icon.textContent = '⛔';
+    title.textContent = 'Реєстрацію на ЄВІ-2026 закрито';
+    text.textContent = 'На жаль, обидва періоди реєстрації завершено. Якщо у вас немає реєстрації — вступ цього року може бути проблематичним. Терміново зверніться до приймальної комісії будь-якого університету за консультацією щодо можливих варіантів.';
+  } else if (today >= examStart) {
+    card.className = 'status-card ok';
+    icon.textContent = '📋';
+    title.textContent = 'Іспити вже проводяться або завершені';
+    text.textContent = 'Основна або додаткова сесія ЄВІ вже в процесі. Якщо ви зареєстровані — перевірте свою інформаційну сторінку для деталей. Якщо ні — зверніться до приймальної комісії для уточнення ситуації.';
+  }
+}
+
+function selectLevel(level) {
+  document.getElementById('btn-master').classList.toggle('active', level === 'master');
+  document.getElementById('btn-phd').classList.toggle('active', level === 'phd');
+
+  document.getElementById('roadmap-master').classList.toggle('visible', level === 'master');
+  document.getElementById('roadmap-phd').classList.toggle('visible', level === 'phd');
+
+  document.getElementById('tips-area').style.display = 'block';
+
+  buildTimeline(level);
+
+  // Smooth scroll to roadmap
+  setTimeout(() => {
+    document.getElementById('roadmap-' + level).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function toggleTip(header) {
+  const item = header.parentElement;
+  item.classList.toggle('open');
+}
+
+// Init
+analyzeStatus();
+buildTimeline('master');
+buildTimeline('phd');
+</script>
+</body>
+</html>
